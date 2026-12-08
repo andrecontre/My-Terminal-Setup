@@ -122,7 +122,7 @@
 | :--- | :--- |
 | `brew update` | Actualiza la lista de aplicaciones disponibles en Homebrew. |
 | `brew upgrade` | Actualiza todas las herramientas instaladas a su versión más reciente. |
-| `brew install nombre` | Instala una nueva herramienta (ej: brew install fzf). |
+| `brew install (--formulae/--cask) (--appdir="_ruta_") nombre` | Instala una nueva herramienta o programa y si es necesario en la ruta especifica (ej: brew install fzf). |
 | `limpiarbrew` | (Alias) Borra versiones viejas y archivos temporales para liberar espacio. |
 
 ## 🍎 Mas (`mas`)
