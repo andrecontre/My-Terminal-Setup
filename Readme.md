@@ -5,6 +5,14 @@ Este repositorio contiene mi configuración personal de terminal y las herramien
 
 ---
 
+## 📂 Índice
+
+- [📖 Guía rápida de comandos](cheatsheets/terminal.md)
+- [🛡️ Escáner de VirusTotal](scripts/VirusTotal%20scanner.md)
+- [↩️ Deshacer el último commit](how-to/Undo%20last%20commit.md)
+
+---
+
 ## 🏛️ Comandos del Sistema (Unix Classics)
 Los cimientos de la terminal. Útiles para navegación rápida.
 
