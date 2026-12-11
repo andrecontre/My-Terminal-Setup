@@ -30,11 +30,24 @@ alias gpl='git pull'
 alias gcl='git clone'
 
 # --- ALIAS PARA MULTIMEDIA Y OCR ---
-alias ocr-todo='mkdir -p procesados && for f in *.pdf; do ocrmypdf -l spa --deskew "$f" "procesados/$f"; done' # OCR: Hace que todos los PDFs de la carpeta actual sean leíbles (los pone en /procesados)
 alias youtube-audio='yt-dlp -x --audio-format m4a --add-metadata --embed-thumbnail' # Música: Baja audio de YouTube con la mejor calidad y carátula para tu biblioteca
 alias youtube-mp3='yt-dlp -x --audio-format mp3 --audio-quality 0 --add-metadata --embed-thumbnail'  #Música: Baja audio de YouTube con la mejor calidad y carátula para tu MP3
 alias mirar='bat "$(fzf)"' # Visualizador rápido: Eliges un archivo con fzf y lo ves con bat (maneja espacios en nombres)
 alias scan='vt scan file'
+alias ocr-todo='mkdir -p procesados && for f in *.pdf; do ocrmypdf -l spa --deskew "$f" "procesados/$f"; done' # OCR: Hace que todos los PDFs de la carpeta actual sean leíbles (los pone en /procesados)
+
+# Convierte un PDF a CSV usando Ghostscript (mismo nombre por defecto o salida personalizada)
+pdf2csv() {
+  if [ -z "$1" ]; then
+    echo "Uso: pdf2csv \"archivo.pdf\" [salida.csv]"
+    return 1
+  fi
+
+  local input="$1"
+  local output="${2:-${input%.*}.csv}"
+
+  gs -q -dNOPAUSE -dBATCH -sDEVICE=txtwrite -sOutputFile="$output" "$input"
+}
 
 # --- MANTENIMIENTO Y SISTEMA ---
 alias limpiarbrew='brew cleanup --prune=all && brew autoremove' # Borra basura y archivos temporales de Homebrew
